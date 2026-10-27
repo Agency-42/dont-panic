@@ -27,7 +27,8 @@ kubectl get events -n <ns> --field-selector involvedObject.name=<pod>
 Exit codes worth knowing: **137** = OOMKilled (or SIGKILL), **139** = segfault,
 **1** / app-specific = process exited. `CrashLoopBackOff` is a symptom, not a cause.
 
-See [crashloopbackoff](entries/crashloopbackoff.md).
+See [crashloopbackoff](entries/crashloopbackoff.md). Stuck on `ImagePullBackOff` /
+`ErrImagePull` (restarts stay at 0)? See [imagepullbackoff](entries/imagepullbackoff.md).
 
 ## DNS / "could not resolve host"
 

@@ -38,7 +38,7 @@ exit?"** The usual suspects, roughly in order of how often they show up:
 | Exit code `139` | Segfault, often a native library or architecture mismatch |
 | `permission denied` / `read-only file system` in logs | `securityContext` (non-root UID, `readOnlyRootFilesystem`) vs. what the image expects |
 
-Not the same thing, so not this entry: `ImagePullBackOff` (image never pulled),
+Not the same thing, so not this entry: [`ImagePullBackOff`](imagepullbackoff.md) (image never pulled),
 `CreateContainerConfigError` (a referenced ConfigMap/Secret or key is missing),
 `Pending` (never scheduled). Those never got as far as crashing.
 
