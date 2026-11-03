@@ -166,6 +166,7 @@ ls /var/log/pods/                                          # raw container logs 
 
 ## Related
 
+- [oomkilled](oomkilled.md): exit code 137, memory limits and evictions in depth
 - [The towel](../towel.md): "Pod won't start / keeps restarting" and exit codes
 - [networkpolicy-blocks-dns](networkpolicy-blocks-dns.md): apps that crash because they can't resolve a dependency
 - [openshift-unable-to-validate-against-any-scc](openshift-unable-to-validate-against-any-scc.md)

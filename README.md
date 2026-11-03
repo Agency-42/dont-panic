@@ -52,9 +52,10 @@ depend on the API.
 | [openshift-unable-to-validate-against-any-scc](docs/entries/openshift-unable-to-validate-against-any-scc.md) | `unable to validate against any security context constraint` |
 | [crashloopbackoff](docs/entries/crashloopbackoff.md) | `CrashLoopBackOff`, restart count climbing (exit codes, OOMKilled, liveness probes) |
 | [imagepullbackoff](docs/entries/imagepullbackoff.md) | `ImagePullBackOff` / `ErrImagePull` (typos, pull secrets, rate limits, wrong architecture) |
+| [oomkilled](docs/entries/oomkilled.md) | `OOMKilled`, exit code `137`, or pods `Evicted` for memory (limits, runtimes, node pressure) |
 
-More entries are coming (Pending / FailedScheduling, OOMKilled, stuck
-namespaces, and friends). Issues and PRs that add real field notes are
+More entries are coming (Pending / FailedScheduling, stuck namespaces,
+node `NotReady`, and friends). Issues and PRs that add real field notes are
 welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Humans review before merge.
 
 ## Companion repos
@@ -71,7 +72,7 @@ for making Friday quieter.
 
 ```
 docs/towel.md                 # one-page kubectl/oc triage cheat sheet
-docs/entries/                 # field-guide entries (5 so far)
+docs/entries/                 # field-guide entries (6 so far)
 manifests/networkpolicy/      # default-deny + DNS egress (vanilla + OpenShift)
 CONTRIBUTING.md
 LICENSE                       # Apache-2.0
