@@ -60,7 +60,8 @@ any process on the node.
 
 Not the same thing, so not this entry: a container that exits with code `1` or
 a probe failure (see [crashloopbackoff](crashloopbackoff.md)), and `Pending` pods
-that never get a node because their memory **requests** don't fit anywhere.
+that never get a node because their memory **requests** don't fit anywhere
+(see [pending-failedscheduling](pending-failedscheduling.md)).
 
 ## Confirm it
 

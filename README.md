@@ -53,8 +53,9 @@ depend on the API.
 | [crashloopbackoff](docs/entries/crashloopbackoff.md) | `CrashLoopBackOff`, restart count climbing (exit codes, OOMKilled, liveness probes) |
 | [imagepullbackoff](docs/entries/imagepullbackoff.md) | `ImagePullBackOff` / `ErrImagePull` (typos, pull secrets, rate limits, wrong architecture) |
 | [oomkilled](docs/entries/oomkilled.md) | `OOMKilled`, exit code `137`, or pods `Evicted` for memory (limits, runtimes, node pressure) |
+| [pending-failedscheduling](docs/entries/pending-failedscheduling.md) | Pod stuck in `Pending`, `FailedScheduling` (insufficient cpu/memory, taints, affinity, unbound PVCs) |
 
-More entries are coming (Pending / FailedScheduling, stuck namespaces,
+More entries are coming (stuck namespaces,
 node `NotReady`, and friends). Issues and PRs that add real field notes are
 welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Humans review before merge.
 
@@ -72,7 +73,7 @@ for making Friday quieter.
 
 ```
 docs/towel.md                 # one-page kubectl/oc triage cheat sheet
-docs/entries/                 # field-guide entries (6 so far)
+docs/entries/                 # field-guide entries (7 so far)
 manifests/networkpolicy/      # default-deny + DNS egress (vanilla + OpenShift)
 CONTRIBUTING.md
 LICENSE                       # Apache-2.0

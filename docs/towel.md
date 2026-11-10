@@ -31,6 +31,17 @@ See [crashloopbackoff](entries/crashloopbackoff.md), and for exit code 137 /
 `Evicted`, [oomkilled](entries/oomkilled.md). Stuck on `ImagePullBackOff` /
 `ErrImagePull` (restarts stay at 0)? See [imagepullbackoff](entries/imagepullbackoff.md).
 
+## Pod stuck in Pending
+
+```bash
+kubectl describe pod <pod> -n <ns> | sed -n '/Events:/,$p'   # read the FailedScheduling tally
+kubectl describe nodes | grep -A8 'Allocated resources'      # requests, not usage
+kubectl get nodes                                            # SchedulingDisabled = cordoned
+kubectl get pvc -n <ns>                                      # Pending PVC = Pending pod
+```
+
+See [pending-failedscheduling](entries/pending-failedscheduling.md).
+
 ## DNS / "could not resolve host"
 
 ```bash
