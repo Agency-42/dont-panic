@@ -30,6 +30,8 @@ Exit codes worth knowing: **137** = OOMKilled (or SIGKILL), **139** = segfault,
 See [crashloopbackoff](entries/crashloopbackoff.md), and for exit code 137 /
 `Evicted`, [oomkilled](entries/oomkilled.md). Stuck on `ImagePullBackOff` /
 `ErrImagePull` (restarts stay at 0)? See [imagepullbackoff](entries/imagepullbackoff.md).
+`CreateContainerConfigError` (a ConfigMap, Secret or key is missing)? See
+[createcontainerconfigerror](entries/createcontainerconfigerror.md).
 
 ## Pod stuck in Pending
 
