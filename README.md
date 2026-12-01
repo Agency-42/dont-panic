@@ -55,9 +55,10 @@ depend on the API.
 | [oomkilled](docs/entries/oomkilled.md) | `OOMKilled`, exit code `137`, or pods `Evicted` for memory (limits, runtimes, node pressure) |
 | [pending-failedscheduling](docs/entries/pending-failedscheduling.md) | Pod stuck in `Pending`, `FailedScheduling` (insufficient cpu/memory, taints, affinity, unbound PVCs) |
 | [createcontainerconfigerror](docs/entries/createcontainerconfigerror.md) | `CreateContainerConfigError` (missing ConfigMap/Secret or key, `runAsNonRoot` vs. a root image) |
+| [namespace-stuck-terminating](docs/entries/namespace-stuck-terminating.md) | Namespace stuck in `Terminating` (unavailable APIService, orphaned finalizers, force-finalize as last resort) |
 
-More entries are coming (stuck namespaces,
-node `NotReady`, and friends). Issues and PRs that add real field notes are
+More entries are coming (node `NotReady`,
+webhook timeouts, and friends). Issues and PRs that add real field notes are
 welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Humans review before merge.
 
 ## Companion repos
@@ -74,7 +75,7 @@ for making Friday quieter.
 
 ```
 docs/towel.md                 # one-page kubectl/oc triage cheat sheet
-docs/entries/                 # field-guide entries (8 so far)
+docs/entries/                 # field-guide entries (9 so far)
 manifests/networkpolicy/      # default-deny + DNS egress (vanilla + OpenShift)
 CONTRIBUTING.md
 LICENSE                       # Apache-2.0

@@ -84,6 +84,18 @@ oc get deployment <name> -n <ns> -o yaml | oc adm policy scc-subject-review -f -
 
 See [openshift-unable-to-validate-against-any-scc](entries/openshift-unable-to-validate-against-any-scc.md).
 
+## Namespace stuck in Terminating
+
+```bash
+kubectl get ns <ns> -o jsonpath='{range .status.conditions[*]}{.type}{": "}{.message}{"\n"}{end}'
+kubectl get apiservices | grep -v True     # an unavailable APIService blocks deletion
+kubectl api-resources --verbs=list --namespaced -o name \
+  | xargs -n1 kubectl get -n <ns> --show-kind --ignore-not-found -o name
+```
+
+Don't force-finalize the namespace first. See
+[namespace-stuck-terminating](entries/namespace-stuck-terminating.md).
+
 ## Network / "connection refused" vs timeout
 
 ```bash
