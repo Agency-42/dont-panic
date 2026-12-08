@@ -56,9 +56,10 @@ depend on the API.
 | [pending-failedscheduling](docs/entries/pending-failedscheduling.md) | Pod stuck in `Pending`, `FailedScheduling` (insufficient cpu/memory, taints, affinity, unbound PVCs) |
 | [createcontainerconfigerror](docs/entries/createcontainerconfigerror.md) | `CreateContainerConfigError` (missing ConfigMap/Secret or key, `runAsNonRoot` vs. a root image) |
 | [namespace-stuck-terminating](docs/entries/namespace-stuck-terminating.md) | Namespace stuck in `Terminating` (unavailable APIService, orphaned finalizers, force-finalize as last resort) |
+| [node-notready](docs/entries/node-notready.md) | Node `NotReady` / `Unknown` (kubelet or runtime down, disk/memory pressure, CNI, expired kubelet cert) |
 
-More entries are coming (node `NotReady`,
-webhook timeouts, and friends). Issues and PRs that add real field notes are
+More entries are coming (webhook timeouts,
+HPA not scaling, Ingress 502/503/504, and friends). Issues and PRs that add real field notes are
 welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Humans review before merge.
 
 ## Companion repos
@@ -75,7 +76,7 @@ for making Friday quieter.
 
 ```
 docs/towel.md                 # one-page kubectl/oc triage cheat sheet
-docs/entries/                 # field-guide entries (9 so far)
+docs/entries/                 # field-guide entries (10 so far)
 manifests/networkpolicy/      # default-deny + DNS egress (vanilla + OpenShift)
 CONTRIBUTING.md
 LICENSE                       # Apache-2.0
@@ -93,7 +94,7 @@ Where it fits naturally we touch NIS2 / CRA / ISO 27001, but good engineering
 comes first. We are **not** a Red Hat or SUSE partner — just engineers who work
 on those platforms a lot.
 
-Agency 42 is based in Svedala, Skåne. Need hands-on help? See our [Kubernetes-konsult i Skåne](https://agency42.se/kubernetes-konsult-skane) and [DevSecOps-konsult](https://agency42.se/devops-secops) pages (Swedish).
+Agency 42 is based in Malmö, Sweden. Need hands-on help? See our [Kubernetes-konsult i Skåne](https://agency42.se/kubernetes-konsult-skane) and [DevSecOps-konsult](https://agency42.se/devops-secops) pages (Swedish).
 
 **[agency42.se](https://agency42.se)** · **[LinkedIn](https://www.linkedin.com/company/agency42ab)**
 

@@ -96,6 +96,21 @@ kubectl api-resources --verbs=list --namespaced -o name \
 Don't force-finalize the namespace first. See
 [namespace-stuck-terminating](entries/namespace-stuck-terminating.md).
 
+## Node NotReady
+
+```bash
+kubectl describe node <node> | sed -n '/Conditions:/,/Addresses:/p'   # Unknown = no heartbeat, False = read the message
+kubectl get lease <node> -n kube-node-lease -o jsonpath='{.spec.renewTime}{"\n"}'
+kubectl cordon <node>                                                 # stop new pods while you look
+# On the node:
+sudo journalctl -u kubelet -n 100 --no-pager    # RKE2: journalctl -u rke2-agent
+df -h /var/lib/kubelet /var/lib/containerd; free -m
+# OpenShift, no SSH needed:
+oc adm node-logs <node> -u kubelet; oc get csr
+```
+
+See [node-notready](entries/node-notready.md).
+
 ## Network / "connection refused" vs timeout
 
 ```bash
