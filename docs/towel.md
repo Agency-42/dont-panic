@@ -111,6 +111,16 @@ oc adm node-logs <node> -u kubelet; oc get csr
 
 See [node-notready](entries/node-notready.md).
 
+## Admission webhook timeouts
+
+```bash
+kubectl get validatingwebhookconfigurations,mutatingwebhookconfigurations
+kubectl get endpointslices -n <ns> -l kubernetes.io/service-name=<svc>   # no endpoints = webhook pod is down
+kubectl logs -n <ns> deploy/<webhook> --tail=50                          # TLS errors = stale caBundle
+```
+
+See [admission-webhook-timeout](entries/admission-webhook-timeout.md).
+
 ## Network / "connection refused" vs timeout
 
 ```bash
