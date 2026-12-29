@@ -58,6 +58,7 @@ depend on the API.
 | [namespace-stuck-terminating](docs/entries/namespace-stuck-terminating.md) | Namespace stuck in `Terminating` (unavailable APIService, orphaned finalizers, force-finalize as last resort) |
 | [node-notready](docs/entries/node-notready.md) | Node `NotReady` / `Unknown` (kubelet or runtime down, disk/memory pressure, CNI, expired kubelet cert) |
 | [admission-webhook-timeout](docs/entries/admission-webhook-timeout.md) | `failed calling webhook` / `context deadline exceeded` (dead webhook pods, firewall, stale caBundle, deadlocks) |
+| [hpa-not-scaling](docs/entries/hpa-not-scaling.md) | HPA not scaling, `TARGETS` `<unknown>` / `FailedGetResourceMetric` (metrics-server, missing requests, replica limits, behavior, custom metrics, KEDA) |
 
 More entries are coming (webhook timeouts,
 HPA not scaling, Ingress 502/503/504, and friends). Issues and PRs that add real field notes are

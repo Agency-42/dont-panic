@@ -121,6 +121,17 @@ kubectl logs -n <ns> deploy/<webhook> --tail=50                          # TLS e
 
 See [admission-webhook-timeout](entries/admission-webhook-timeout.md).
 
+## HPA not scaling
+
+```bash
+kubectl -n <ns> get hpa
+kubectl -n <ns> describe hpa <hpa>              # conditions, bounds and events
+kubectl get apiservice v1beta1.metrics.k8s.io   # NotFound or False = no resource metrics
+kubectl -n <ns> top pods --containers           # OpenShift: oc adm top pods -n <ns> --containers
+```
+
+See [hpa-not-scaling](entries/hpa-not-scaling.md).
+
 ## Network / "connection refused" vs timeout
 
 ```bash
